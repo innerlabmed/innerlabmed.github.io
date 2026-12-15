@@ -3,3 +3,4 @@ exclude:
   - CLAUDE.md
   - README.md
   - data/README.md
+  - tools

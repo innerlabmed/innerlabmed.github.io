@@ -1,0 +1,10 @@
+{
+  "_안내": "회사 정보 파일입니다. 모르는 칸은 [확인]으로 둡니다. 값을 채우면 모든 페이지의 연락 버튼에 반영됩니다.",
+  "name": "InnerLabMed",
+  "name_ko": "[확인]",
+  "phone": "[확인]",
+  "kakao_url": "[확인]",
+  "email": "[확인]",
+  "site_url": "https://innerlabmed.github.io",
+  "preview": true
+}

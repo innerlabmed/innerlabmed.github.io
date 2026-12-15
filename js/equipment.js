@@ -27,7 +27,7 @@
         '<div class="eq-photo">' + photo + (sold ? '<em class="eq-sold">판매 완료</em>' : '') + '</div>' +
         '<div class="eq-body">' +
           '<p class="eq-cat">' + val(it.category) + '</p>' +
-          '<h3 class="eq-name">' + val(it.name) + '</h3>' +
+          '<h3 class="eq-name"><a href="equipment/' + encodeURIComponent(it.id) + '/">' + val(it.name) + '</a></h3>' +
           '<p class="eq-model">' + val(it.model) + ' · ' + val(it.maker) + '</p>' +
           '<dl>' +
             row('제조 연도', it.year) +
@@ -38,6 +38,7 @@
             row('점검 여부', it.inspection) +
           '</dl>' +
           '<p class="eq-price">가격 <strong>' + val(it.price || '상담 문의') + '</strong></p>' +
+          '<a class="eq-more" href="equipment/' + encodeURIComponent(it.id) + '/">자세히 보기 →</a>' +
         '</div>' +
       '</article>';
   }

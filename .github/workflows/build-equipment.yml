@@ -1,0 +1,24 @@
+# 장비 데이터(data/*.json)를 고치면 장비 상세 페이지를 자동으로 다시 만듭니다.
+name: 장비 상세 페이지 자동 생성
+on:
+  push:
+    branches: [main]
+    paths: ['data/**', 'tools/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 tools/build_equipment.py
+      - name: 바뀐 페이지 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add equipment
+          git diff --cached --quiet || (git commit -m "장비 상세 페이지 자동 갱신" && git push)
