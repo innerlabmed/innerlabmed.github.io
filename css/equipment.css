@@ -1,0 +1,37 @@
+/* 장비 목록 카드 디자인 (김비서 B안 색감 기준) */
+:root {
+  --eq-main: #146477;
+  --eq-ink: #1c2b33;
+  --eq-sub: #5b6b73;
+  --eq-line: #e3e9ec;
+  --eq-bg: #f6f9fa;
+}
+.eq-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.eq-chip {
+  border: 1px solid var(--eq-line); background: #fff; color: var(--eq-ink);
+  padding: 8px 16px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer;
+}
+.eq-chip.on { background: var(--eq-main); border-color: var(--eq-main); color: #fff; }
+.eq-count { color: var(--eq-sub); font-size: 14px; margin: 0 0 16px; }
+.eq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.eq-card { background: #fff; border: 1px solid var(--eq-line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.eq-card[hidden] { display: none; }
+.eq-photo {
+  position: relative; aspect-ratio: 4 / 3; background: var(--eq-bg);
+  display: flex; align-items: center; justify-content: center; color: #9aa8ae; font-size: 14px;
+}
+.eq-photo img { width: 100%; height: 100%; object-fit: cover; }
+.eq-sold { position: absolute; top: 12px; left: 12px; background: var(--eq-ink); color: #fff; font-style: normal; font-size: 13px; padding: 4px 10px; border-radius: 6px; }
+.eq-card.is-sold .eq-photo > :not(.eq-sold) { opacity: .45; }
+.eq-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.eq-cat { color: var(--eq-main); font-size: 13px; font-weight: 600; margin: 0 0 4px; }
+.eq-name { font-size: 19px; margin: 0; color: var(--eq-ink); }
+.eq-model { color: var(--eq-sub); font-size: 14px; margin: 4px 0 14px; }
+.eq-card dl { margin: 0 0 16px; border-top: 1px solid var(--eq-line); }
+.eq-row { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--eq-line); font-size: 14px; }
+.eq-row dt { width: 72px; flex: none; color: var(--eq-sub); }
+.eq-row dd { margin: 0; color: var(--eq-ink); }
+.eq-price { margin: auto 0 0; font-size: 14px; color: var(--eq-sub); display: flex; justify-content: space-between; }
+.eq-price strong { color: var(--eq-main); }
+.eq-tbd { color: #a0aab0; }
+.eq-error { color: var(--eq-sub); padding: 40px 0; text-align: center; }
