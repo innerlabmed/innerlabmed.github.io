@@ -14,8 +14,8 @@ COMMON_CSS = """
   .hero-img { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3.2; background: #fff; }
   .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .ex { position: absolute; left: 10px; top: 10px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 6px; font-style: normal; }
-  .cimg { position: relative; aspect-ratio: 4 / 3; background: #fff; border-bottom: 1px solid var(--line); }
-  .cimg img { width: 100%; height: 100%; object-fit: contain; padding: 12px; display: block; }
+  .cimg { position: relative; aspect-ratio: 4 / 3; background: #fff; border-bottom: 1px solid var(--line); overflow: hidden; }
+  .cimg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 12px; display: block; }
   .pimg { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
   .pimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .strip { display: none; }
@@ -98,10 +98,8 @@ def build(key, t):
     s = s.replace('content="InnerLabMed 시안 F (검토용)"', f'content="InnerLabMed {t["name"]} (검토용)"')
     s = s.replace('<div class="ph">대표 장비 사진 자리 (대표님 원본 사진)</div>',
                   f'<div class="hero-img"><img src="assets/sample/{t["hero"]}" alt=""><em class="ex">예시 이미지</em></div>')
-    s = s.replace("grid.innerHTML = list.slice(0, shown).map(function (it) {",
-                  "grid.innerHTML = list.slice(0, shown).map(function (it, i) {")
-    s = s.replace("""'<a class="card" href="#"><div class="ph">사진 준비 중</div>""",
-                  """'<a class="card" href="#"><div class="cimg"><img src="assets/sample/dev' + ((items.indexOf(it) % 7) + 1) + '.jpg" alt=""><em class="ex">예시</em></div>""")
+    s = s.replace("""'<a class="card" href="equipment/' + it.id + '/"><div class="ph">사진 준비 중</div>""",
+                  """'<a class="card" href="equipment/' + it.id + '/"><div class="cimg"><img src="' + it.photo + '" alt="">' + (it.sample ? '<em class="ex">예시</em>' : '') + '</div>""")
     for img in ('clinic.jpg', 'service.jpg', 'lineup.jpg'):
         s = s.replace('<div class="ph">블로그 대표 사진</div>',
                       f'<div class="pimg"><img src="assets/sample/{img}" alt=""><em class="ex">예시 이미지</em></div>', 1)
