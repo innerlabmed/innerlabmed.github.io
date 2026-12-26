@@ -141,20 +141,43 @@
     .search { width: 100%; }
     .topbar .wrap span:last-child { display: none; }
   }
+
+  .burger { display: none; width: 40px; height: 40px; border: 0; background: none; padding: 9px 8px; cursor: pointer; }
+  .burger i { display: block; height: 2px; background: var(--ink); margin: 5px 0; border-radius: 2px; }
+  @media (max-width: 900px) { .burger { display: block; } }
+
+  .hA .row1 { display: flex; justify-content: space-between; align-items: center; height: 92px; }
+  .hA .logo { font-size: 32px; letter-spacing: -0.6px; }
+  .hA .logo small { font-size: 11px; letter-spacing: 3px; margin-top: -2px; }
+  .hA .right { display: flex; align-items: center; gap: 24px; }
+  .hA .util { display: flex; }
+  .hA .util a { font-size: 14px; color: var(--sub); padding: 0 14px; border-left: 1px solid var(--line); }
+  .hA .util a:first-child { border-left: 0; }
+  .hA .util a:hover { color: var(--main); }
+  .hA .catbar { border-top: 1px solid var(--line); }
+  .hA .cats { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; padding: 0; overflow: visible; }
+  .hA .cats a { text-align: center; padding: 15px 4px; font-size: 15px; font-weight: 500; color: var(--ink); border-radius: 0; border-bottom: 2px solid transparent; }
+  .hA .cats a:hover { background: none; color: var(--main); border-bottom-color: var(--main); }
+  @media (max-width: 900px) {
+    .hA .row1 { height: 64px; } .hA .logo { font-size: 22px; } .hA .logo small { font-size: 9px; letter-spacing: 2px; }
+    .hA .util { display: none; } .hA .hd-cta { display: none; }
+    .hA .cats { display: flex; overflow-x: auto; } .hA .cats a { padding: 12px 12px; font-size: 14px; white-space: nowrap; }
+  }
+
+  .hA .logo { display: inline-block; line-height: 1.15; }
+  .hA .logo small { display: flex; justify-content: space-between; letter-spacing: 0; margin-top: 2px; }
 </style>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span>피부·비만 레이저 의료장비 판매 · 매입</span><span>상담 <span class="tbd">[전화번호]</span> · <span class="tbd">[상담 시간]</span></span></div></div>
-
-<header>
-  <div class="wrap">
-    <div class="hd">
-      <a class="logo" href="#">InnerLabMed<small>MEDICAL EQUIPMENT</small></a>
-      <nav class="gnb"><a href="#equip">장비 둘러보기</a><a href="#paths">장비 매입</a><a href="#flow">도입 절차</a><a href="#">회사 소개</a></nav>
-      <a class="hd-cta" href="#contact">상담 문의</a>
+<header class="hA">
+  <div class="wrap row1">
+    <a class="logo" href="#">InnerLabMed<small><span>M</span><span>E</span><span>D</span><span>I</span><span>C</span><span>A</span><span>L</span><span>&nbsp;</span><span>E</span><span>Q</span><span>U</span><span>I</span><span>P</span><span>M</span><span>E</span><span>N</span><span>T</span></small></a>
+    <div class="right">
+      <nav class="util"><a href="#equip">장비 둘러보기</a><a href="#paths">장비 매입</a><a href="#flow">도입 절차</a><a href="#">회사 소개</a></nav>
+      <a class="hd-cta" href="#contact">상담 문의</a><button class="burger" type="button" aria-label="메뉴"><i></i><i></i><i></i></button>
     </div>
-    <nav class="cats" id="topcats"></nav>
   </div>
+  <div class="catbar"><div class="wrap"><nav class="cats" id="topcats"></nav></div></div>
 </header>
 
 <div class="hero">
