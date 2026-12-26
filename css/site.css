@@ -250,3 +250,14 @@
   .art-body { font-size: 16px; padding-top: 32px; } .art-body h2 { font-size: 21px; }
   .art-cta .box { grid-template-columns: 1fr; } .more-arts .list { grid-template-columns: 1fr; }
 }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 22px 0; }
+.pair .pcol { border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; background: #fff; }
+.pair .pcol b { display: block; color: var(--main); margin-bottom: 8px; }
+.pair ul { margin: 0; padding-left: 18px; font-size: 16px; }
+.pair li { margin: 4px 0; }
+.sources { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 18px; font-size: 14px; color: var(--sub); }
+.sources b { display: block; color: var(--ink); margin-bottom: 6px; }
+.sources ul { margin: 0 0 8px; padding-left: 18px; } .sources a { color: var(--main); }
+.sources p { margin: 0; font-size: 13px; }
+@media (max-width: 900px) { .pair { grid-template-columns: 1fr; } }

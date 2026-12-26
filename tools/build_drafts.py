@@ -100,7 +100,7 @@ def build(key, t):
                   f'<div class="hero-img"><img src="assets/sample/{t["hero"]}" alt=""><em class="ex">예시 이미지</em></div>')
     s = s.replace("""'<a class="card" href="equipment/' + it.id + '/"><div class="ph">사진 준비 중</div>""",
                   """'<a class="card" href="equipment/' + it.id + '/"><div class="cimg"><img src="' + it.photo + '" alt="">' + (it.sample ? '<em class="ex">예시</em>' : '') + '</div>""")
-    for img in ('articles/opening-checklist/images/clinic-opening.jpg', 'assets/sample/service.jpg', 'assets/sample/lineup.jpg'):
+    for img in ('articles/opening-checklist/images/clinic-opening.jpg', 'articles/opening-checklist/images/planning-desk.jpg', 'assets/sample/lineup.jpg'):
         s = s.replace('<div class="ph">블로그 대표 사진</div>',
                       f'<div class="pimg"><img src="{img}" alt=""><em class="ex">예시 이미지</em></div>', 1)
     s = s.replace('\n<section id="paths">', STRIP + '\n<section id="paths">', 1)

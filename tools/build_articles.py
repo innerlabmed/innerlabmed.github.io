@@ -37,6 +37,12 @@ def body(blocks):
             out.append(f'<div class="checkbox"><b>{html.escape(b["title"])}</b><ul>{lis}</ul></div>')
         elif t == 'fig':
             out.append(img(b['src'], 'art-fig'))
+        elif t == 'pair':
+            cols = ''.join(f'<div class="pcol"><b>{html.escape(c["title"])}</b><ul>' + ''.join(f'<li>{html.escape(x)}</li>' for x in c['items']) + '</ul></div>' for c in b['cols'])
+            out.append(f'<div class="pair">{cols}</div>')
+        elif t == 'sources':
+            lis = ''.join(f'<li><a href="{html.escape(x["url"])}" target="_blank" rel="noopener">{html.escape(x["title"])}</a></li>' for x in b['items'])
+            out.append(f'<div class="sources"><b>{html.escape(b["title"])}</b><ul>{lis}</ul><p>{html.escape(b.get("note", ""))}</p></div>')
         elif t == 'summary':
             lis = ''.join(f'<li>{html.escape(x)}</li>' for x in b['items'])
             out.append(f'<div class="summary"><b>{html.escape(b["title"])}</b><ol>{lis}</ol></div>')
@@ -57,6 +63,10 @@ def main():
         if not a.get('blocks'):
             continue
         ctas = be.contact_links(co, f'[상담] {a["title"]}')
+        if a.get('kakao_first'):
+            ctas = [ctas[1]] + [ctas[0]] + ctas[2:]
+            ctas[0] = ('main',) + ctas[0][1:]
+            ctas[1] = ('',) + ctas[1][1:]
         btns = ''.join(f'<a class="{c}" href="{h}">{t}</a>' for c, h, t, s in ctas)
         rel = ''.join(be.card(byid[i], pos[i], catmap[byid[i]['category']], UP) for i in a.get('related', []) if i in byid)
         others = [o for o in arts if o['id'] != a['id']][:2]
@@ -84,7 +94,7 @@ def main():
   <div><h3>{html.escape(a["cta_title"])}</h3><p>{html.escape(a["cta_text"])}</p></div>
   <div class="btns2">{btns}</div>
 </div></div>
-<p class="art-src">이 글은 이너랩메드 블로그에도 있습니다. <a href="{a["blog_url"]}">블로그에서 보기 →</a></p>
+<p class="art-src">{html.escape(a.get("blog_label", "이 글은 이너랩메드 블로그에도 있습니다."))} <a href="{a["blog_url"]}">블로그에서 보기 →</a></p>
 <section class="more-arts news"><div class="wrap"><h2>다른 장비 소식</h2><div class="list">{ocards}</div></div></section>
 ''' + (f'<section class="related" style="margin-top:64px"><div class="wrap"><h2>함께 보면 좋은 장비</h2><div class="grid">{rel}</div></div></section>\n' if rel else '') \
             + be.footer(co) + '\n<div class="draft">시안 1-1 · 검토용 · 사진은 예시</div>\n</body>\n</html>\n'
