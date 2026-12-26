@@ -61,7 +61,7 @@ def main():
         rel = ''.join(be.card(byid[i], pos[i], catmap[byid[i]['category']], UP) for i in a.get('related', []) if i in byid)
         others = [o for o in arts if o['id'] != a['id']][:2]
         ocards = ''.join(
-            f'<a class="post" href="{(UP + "articles/" + o["id"] + "/") if o.get("blocks") else o["blog_url"]}">'
+            f'<a class="post" href="{(UP + "articles/" + o["id"] + "/") if (o.get("blocks") or o.get("custom")) else o["blog_url"]}">'
             f'<div class="pimg"><img src="{UP}{o["cover"]}" alt=""><em class="ex">예시 이미지</em></div>'
             f'<div class="t"><small>{html.escape(o["tag"])}</small><h3>{html.escape(o["title"])}</h3></div></a>'
             for o in others)
